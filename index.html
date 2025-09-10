@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片处理器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🖼️ 图片处理器</h1>
+            <p>批量上传图片并获取下载链接</p>
+        </header>
+
+        <main class="main-content">
+            <div class="form-section">
+                <div class="input-group">
+                    <label for="input-folder">输入文件夹：</label>
+                    <div class="folder-input">
+                        <input type="text" id="input-folder" placeholder="请选择包含图片的文件夹" readonly>
+                        <button id="select-input-btn" class="btn btn-secondary">选择文件夹</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="output-folder">输出文件夹：</label>
+                    <div class="folder-input">
+                        <input type="text" id="output-folder" placeholder="请选择输出文件夹" readonly>
+                        <button id="select-output-btn" class="btn btn-secondary">选择文件夹</button>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="process-btn" class="btn btn-primary" disabled>开始处理</button>
+                    <button id="open-output-btn" class="btn btn-outline" disabled>打开输出文件夹</button>
+                </div>
+            </div>
+
+            <div class="progress-section" id="progress-section" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text" id="progress-text">准备中...</div>
+            </div>
+
+            <div class="result-section" id="result-section" style="display: none;">
+                <h3>处理结果</h3>
+                <div class="result-stats" id="result-stats"></div>
+                <div class="result-details" id="result-details"></div>
+            </div>
+
+            <div class="log-section" id="log-section" style="display: none;">
+                <h3>处理日志</h3>
+                <div class="log-content" id="log-content"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>支持格式：JPG, JPEG, PNG, GIF, BMP, WEBP</p>
+        </footer>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
